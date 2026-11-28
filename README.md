@@ -1,25 +1,31 @@
-# ASIAIR Állomás
+# ASIAIR Station
 
-Windows-alkalmazás a picloudra mentett ASIAIR-fotókhoz: ma éjjeli ég, célpontok, galéria, mentés indítása, vörös mód.
+A Windows app for the ASIAIR astrophotos that are backed up to my home server (picloud): tonight's sky, targets, a photo gallery, starting a backup, and a red night mode.
 
-![Normál nézet](docs/normal.png)
+![Normal view](docs/normal.png)
 
-![Vörös mód](docs/voros.png)
+![Red mode](docs/voros.png)
 
-## Frissítés
+## Updates
 
-Induláskor és hatóránként megnézi a GitHub legújabb kiadását. Ha van újabb, megjelenik a „Frissítés erre” gomb: letölti, ellenőrzi, kicseréli magát és újraindul. Kézzel a jobb alsó sarokban lehet keresni.
+At startup and every six hours the app checks the latest GitHub release. If there is a newer one, an "Update to" button appears: it downloads the new version, verifies it, replaces itself and restarts. You can also check by hand in the bottom-right corner.
 
-Új kiadás: `./kiadas.sh X.Y.Z` a main ágról. A kiadás csomagjának neve `AsiairAllomas.exe` kell legyen.
+New release: run `./kiadas.sh X.Y.Z` from the `main` branch. The release asset must be named `AsiairAllomas.exe`.
 
-## Fordítás
+## Build
 
 ```
 dotnet publish src/AsiairAllomas -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish
 ```
 
-## Kapcsolat
+## Connection
 
-HTTPS `asiair.park.lan`, tartalékként `192.168.1.185`, majd Tailscale `100.84.183.63`. Csak a beépített `park-ca.crt` gyökerét fogadja el. A jelszót DPAPI védi a `%APPDATA%\AsiairAllomas\beallitas.json` fájlban.
+HTTPS to `asiair.park.lan`, with the server's LAN address and then its Tailscale address as fallbacks. It only trusts the built-in `park-ca.crt` root certificate. The password is protected with DPAPI in `%APPDATA%\AsiairAllomas\beallitas.json`.
 
-Billentyűk: F5 frissítés, Ctrl+R vörös mód, a galériában nyilak és Enter.
+## Keys
+
+- F5: refresh
+- Ctrl+R: red mode
+- Gallery: arrow keys and Enter
+
+The user interface is in Hungarian.
